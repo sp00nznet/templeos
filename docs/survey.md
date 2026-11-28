@@ -85,7 +85,7 @@ Everything runs in ring 0 with one identity-mapped address space; tasks are
 | HPET 0xFED00000, LAPIC 0xFEE00000 | `TimersInit`, `MultiProc.HC` | register shadows: a 10 MHz HPET counter from the host clock, a quiet APIC |
 | `LIDT`, IDT gates, `IRETQ` | `KInts.HC`, `Sched.HC` | interrupts delivered to the lifted handler the IDT names |
 | `HLT` | idle task | wait for the next interrupt on the host |
-| x87 FPU, `FXSAVE`/`FXRSTOR` | all `F64` code | modelled (HolyC does all floating point on the x87) |
+| x87 FPU, `FXSAVE`/`FXRSTOR` | all `F64` code | modeled (HolyC does all floating point on the x87) |
 | multicore (APIC IPIs, MP tables) | `MultiProc.HC` | one core: no MP tables, so `mp_cnt` stays 1 |
 | PC speaker 0x61 | `Snd` | gate recorded; muted (tests are always muted) |
 
@@ -106,7 +106,7 @@ app and demo) is HolyC source compiled by that compiler while the system runs:
   statement and run each as soon as it is compiled (`#include` is just more
   statements, so StartOS.HC compiles and runs all of Adam this way);
 - `COCCompile` (`Compiler/PrsLib.HC`) is the one place machine code is
-  emitted: `res=MAlloc(code_size,Fs->code_heap)`, then the last optimiser pass
+  emitted: `res=MAlloc(code_size,Fs->code_heap)`, then the last optimizer pass
   (`OptPass789A(cc,reg_offsets,res,...)`) writes the bytes into it;
 - forward references (`extern`, or a call to a function defined later) are
   `CHashImport`s, and `LoadOneImport`/`SysSymImportsResolve` patch the call
@@ -197,7 +197,7 @@ run time - it is captured exactly like JIT output) and every JIT block.
 State, newest first. Keep this current.
 
 - **2026-11-19 (second session)** - Where it stands:
-  - StartOS completes: the Adam desktop comes up in its 16 colours (about
+  - StartOS completes: the Adam desktop comes up in its 16 colors (about
     100 s after start in a hidden run), the boot questions are answered from
     the keyboard, and commands typed at the shell run (`Dir;`,
     `F64 x=6*7;x/4;` -> 10.5). Squirt from `Demo/Games` runs and the pointer

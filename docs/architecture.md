@@ -1,22 +1,22 @@
 # How templeos-recomp works
 
-TempleOS is a complete 64-bit operating system written by one person: a
-kernel, the HolyC language and its compiler, a document format and editor,
-2D/3D graphics, sound, games and its own documentation. On a PC it boots from
-a CD and owns the whole machine. This project runs it as an ordinary program
-on Windows, Linux and macOS, without an emulator: TempleOS's machine code is
-translated to C ahead of time, compiled for the host, and given a small model
-of the PC it expects.
+TempleOS is a complete 64-bit operating system written by one person, Terry
+A. Davis: a kernel, the HolyC language and its compiler, a document format and
+editor, 2D/3D graphics, sound, games and its own documentation. On a PC it
+boots from a CD and owns the whole machine. This project runs it as an
+ordinary program on Windows and Linux, without an emulator: TempleOS's machine
+code is translated to C ahead of time, compiled for the host, and given a
+small model of the PC it expects.
 
     ┌───────────────────────────────────────────────────────────────────────┐
-    │                       one host process (x86-64 or arm64)               │
+    │                       one host process (x86-64)                        │
     │                                                                        │
     │   TempleOS's own code, lifted to C by pcrecomp (lift64_sys)            │
     │  ┌──────────────────────────────────────────────────────────────────┐  │
     │  │  Kernel.BIN    scheduler, memory, interrupts, ATA/ATAPI, RedSea, │  │
     │  │                keyboard/mouse drivers, raw text, KMain           │  │
     │  ├──────────────────────────────────────────────────────────────────┤  │
-    │  │  Compiler.BIN  HolyC: lexer, parser, optimiser, x86-64 back end  │  │
+    │  │  Compiler.BIN  HolyC: lexer, parser, optimizer, x86-64 back end  │  │
     │  ├──────────────────────────────────────────────────────────────────┤  │
     │  │  JIT output    Adam, window manager, editor, apps, demos         │  │
     │  │                (captured, lifted, checked by content - §4)       │  │
@@ -33,7 +33,7 @@ of the PC it expects.
     └───────┼───────────────┼────────────────────────────────────────────────┘
             ▼               ▼
       the user's ISO   host threads and clock      an SDL2 window (present.c)
-      (read-only)      (one runs at a time)        640x480, 16 colours
+      (read-only)      (one runs at a time)        640x480, 16 colors
 
 ## 1. Static recompilation
 

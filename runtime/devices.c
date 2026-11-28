@@ -1,4 +1,4 @@
-/* devices.c - the PC around TempleOS, modelled in C.
+/* devices.c - the PC around TempleOS, modeled in C.
  *
  * Only what TempleOS's own drivers touch: the PIT and PIC (the 1 kHz jiffy
  * interrupt), the i8042 keyboard/mouse controller, the CMOS clock, VGA's

@@ -1,4 +1,4 @@
-/* present.c - the 640x480 16-colour VGA screen in an SDL2 window.
+/* present.c - the 640x480 16-color VGA screen in an SDL2 window.
  *
  * TempleOS writes VGA memory at 0xA0000 one plane at a time, choosing the
  * plane with the sequencer's map mask (Adam's GrUpdateVGAGraphics, or the
